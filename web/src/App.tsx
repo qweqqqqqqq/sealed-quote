@@ -61,13 +61,17 @@ function Secret({
 }) {
   const [value, setValue] = useState<string>();
   const [busy, setBusy] = useState(false);
-  useEffect(() => setValue(undefined), [handle, session]);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    setValue(undefined);
+    setFailed(false);
+  }, [handle, session]);
   const show = async () => {
     setBusy(true);
     try {
       setValue(usd(await decrypt64(session, contract, handle)));
     } catch {
-      setValue('Could not decrypt. Try again.');
+      setFailed(true);
     }
     setBusy(false);
   };
@@ -78,7 +82,7 @@ function Secret({
         <strong>{value}</strong>
       ) : (
         <button className="link" disabled={busy} onClick={show}>
-          {busy ? 'Decrypting…' : 'Decrypt'}
+          {busy ? 'Decrypting…' : failed ? 'Could not decrypt. Try again' : 'Decrypt'}
         </button>
       )}
     </div>
