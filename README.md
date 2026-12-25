@@ -37,14 +37,14 @@ SealedQuote removes that information without asking anyone to trust an operator.
 
 ## Live on BSC testnet
 
-- Contract: [`0x4CF4D887A5AD5b4Dadf48Cd9B0493271dABDcD4b`](https://testnet.bscscan.com/address/0x4CF4D887A5AD5b4Dadf48Cd9B0493271dABDcD4b)
+- Contract: [`0x70E310DE1A15d3759d6A0B0088af037E4e3dE731`](https://testnet.bscscan.com/address/0x70E310DE1A15d3759d6A0B0088af037E4e3dE731)
 - Payment token: Zama's test cUSDC, [`0xbD875FBC6048461f703691793049Da082CeF9e78`](https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78)
-- A complete purchase on testnet: [publish](https://testnet.bscscan.com/tx/0xf0182e6c543b6b28f9c1abdc38427fa18d86db9d0b3d960c2ffb2d9561561cb2),
-  [quote A](https://testnet.bscscan.com/tx/0x1a258f82816de98c7a21220f6189f13126fb70c68fd44508a9657564166d95a5),
-  [quote B](https://testnet.bscscan.com/tx/0x24fe731a73d0a229674be4cecb8b923ce5740f8e3de11ee661e44092bce74830),
-  [reveal](https://testnet.bscscan.com/tx/0xbe257420bc7ecc1944040d6196529d1963f644b0e6b12a576e672475b2484680),
-  [award](https://testnet.bscscan.com/tx/0x221ddfa2a9ac73afea232d0ddeba2b903803cd52b43c575cb7e537cba1b82777),
-  [pay](https://testnet.bscscan.com/tx/0x8d9c91e115730e50794c912c362106e93b3f34f80a25679d85c872a19924c14f)
+- A complete purchase on testnet: [publish](https://testnet.bscscan.com/tx/0x45ec85cf679871c087118b7152ad5c2cbc25f0302f70f78a6e3c87f75be22e0b),
+  [quote A](https://testnet.bscscan.com/tx/0x7c7e4a979dfbb5f4b951a0aa96fcdeb0ec856c75eb72b9d25a8d74cdc44c1fe8),
+  [quote B](https://testnet.bscscan.com/tx/0xa751766bd9642c4b230147aced1f225a843a494498217fd0e9f2f4dd8e13f723),
+  [reveal](https://testnet.bscscan.com/tx/0x47f3b340baa30aa0dd219a3602b200fc7c6d3e6e60113712c61d070a09b7b2ad),
+  [award](https://testnet.bscscan.com/tx/0x63fb39c3d720e2c4a69ff36eb15662f8a5685e008d1d3a73c97b5f7b7f19f712),
+  [pay](https://testnet.bscscan.com/tx/0x6f8176fa9e915f7d301cc0dfd47933f4e84a5ec25f7cbc6bf6ba19a3ab12f596)
 
 ## Run it locally
 

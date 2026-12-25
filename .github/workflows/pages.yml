@@ -27,7 +27,7 @@ jobs:
         working-directory: web
         env:
           VITE_NETWORK: bsc
-          VITE_MARKET_ADDRESS: '0x4CF4D887A5AD5b4Dadf48Cd9B0493271dABDcD4b'
+          VITE_MARKET_ADDRESS: '0x70E310DE1A15d3759d6A0B0088af037E4e3dE731'
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: web/dist
