@@ -51,7 +51,7 @@ const amountInput = {
   pattern: '(?=.*[1-9])[0-9]{1,12}([.][0-9]{1,6})?',
   title: 'A plain number above 0 with up to 6 decimals, such as 1250.50',
 } as const;
-type Run = (label: string, action: () => Promise<unknown>) => Promise<void>;
+type Run = (label: string | (() => string), action: () => Promise<unknown>) => Promise<void>;
 
 function Secret({
   session,
@@ -209,15 +209,19 @@ function RequestCard({ item, session, run, now }: { item: Item; session?: Sessio
       });
     });
   };
-  const chooseWinner = () =>
-    run('Winner recorded', async () => {
+  const chooseWinner = () => {
+    let winner = 0;
+    const outcome = () => (winner ? 'Winner recorded' : 'No quote fits the budget, so the buyer was refunded');
+    return run(outcome, async () => {
       if (item.status === 1) {
         await send(session!, { address: MARKET, abi: marketAbi, functionName: 'requestReveal', args: [item.id] });
         if (!item.suppliers.length) return;
       }
       const { index, proof } = await decryptWinner(session!, item.bestIndex);
       await send(session!, { address: MARKET, abi: marketAbi, functionName: 'award', args: [item.id, index, proof] });
+      winner = index;
     });
+  };
 
   const actions: ReactNode[] = [];
   if (session) {
@@ -410,7 +414,7 @@ export function App() {
     setNotice({ text: 'Working… confirm any request in your wallet.' });
     try {
       await action();
-      setNotice({ text: label + '.' });
+      setNotice({ text: (typeof label === 'string' ? label : label()) + '.' });
       await refresh();
     } catch (e) {
       console.error(e, e instanceof Error ? e.cause : '');
