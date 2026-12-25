@@ -48,8 +48,8 @@ async function loadRequests() {
 type Item = Awaited<ReturnType<typeof loadRequests>>['items'][number];
 const amountInput = {
   inputMode: 'decimal',
-  pattern: '[0-9]{1,12}([.][0-9]{1,6})?',
-  title: 'A plain number with up to 6 decimals, such as 1250.50',
+  pattern: '(?=.*[1-9])[0-9]{1,12}([.][0-9]{1,6})?',
+  title: 'A plain number above 0 with up to 6 decimals, such as 1250.50',
 } as const;
 type Run = (label: string, action: () => Promise<unknown>) => Promise<void>;
 
