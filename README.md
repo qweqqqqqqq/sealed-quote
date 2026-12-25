@@ -19,6 +19,7 @@ SealedQuote removes that information without asking anyone to trust an operator.
 | If this happens                             | Result                                             |
 | ------------------------------------------- | -------------------------------------------------- |
 | No quote fits the budget                    | The buyer gets the whole budget back               |
+| Nobody proves the winner within 7 days      | The buyer can reclaim the budget                   |
 | The supplier misses the delivery deadline   | The buyer can reclaim the budget                   |
 | The buyer is silent for the review window   | Anyone can release the payment                     |
 | The buyer disputes the delivery             | The arbiter pays the supplier or refunds the buyer |

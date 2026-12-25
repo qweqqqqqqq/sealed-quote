@@ -49,6 +49,7 @@ contract SealedQuote is ZamaMultiChainConfig, IERC7984Receiver {
     }
 
     uint256 public constant MAX_QUOTES = 32;
+    uint40 public constant REVEAL_WINDOW = 7 days;
     uint40 public constant ARBITRATION_WINDOW = 30 days;
     uint40 public constant MAX_WINDOW = 365 days;
 
@@ -165,6 +166,7 @@ contract SealedQuote is ZamaMultiChainConfig, IERC7984Receiver {
             return;
         }
         r.status = Status.Revealing;
+        r.stepDeadline = uint40(block.timestamp) + REVEAL_WINDOW;
         FHE.makePubliclyDecryptable(r.bestIndex);
         emit RevealRequested(id, FHE.toBytes32(r.bestIndex));
     }
@@ -213,10 +215,10 @@ contract SealedQuote is ZamaMultiChainConfig, IERC7984Receiver {
         _settle(id, r, r.bestPrice);
     }
 
-    /// @notice Returns the budget when the supplier missed the delivery deadline.
+    /// @notice Returns the budget when no winner was proven in time or the supplier missed the delivery deadline.
     function reclaim(uint256 id) external {
         Request storage r = _requests[id];
-        if (r.status != Status.Awarded) revert WrongStatus(r.status);
+        if (r.status != Status.Awarded && r.status != Status.Revealing) revert WrongStatus(r.status);
         if (msg.sender != r.buyer) revert NotAuthorized();
         if (block.timestamp <= r.stepDeadline) revert TooEarly();
         _refund(id, r);

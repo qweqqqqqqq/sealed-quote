@@ -189,6 +189,17 @@ void describe('SealedQuote', function () {
     assert.equal(await f.balance(f.buyer.account.address), usd(5000));
   });
 
+  void it('lets the buyer reclaim when no winner is proven in time', async function () {
+    const f = await setup();
+    await f.quote(f.s1, usd(700));
+    await f.networkHelpers.time.increase(DAY + 1);
+    await f.market.write.requestReveal([1n]);
+    await f.viem.assertions.revertWithCustomError(f.market.write.reclaim([1n], f.as(f.buyer)), f.market, 'TooEarly');
+    await f.networkHelpers.time.increase(7 * DAY + 1);
+    await f.market.write.reclaim([1n], f.as(f.buyer));
+    assert.equal(await f.balance(f.buyer.account.address), usd(5000));
+  });
+
   for (const pay of [true, false]) {
     void it('lets only the arbiter resolve a dispute, paySupplier=' + String(pay), async function () {
       const f = await setup();

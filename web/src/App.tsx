@@ -269,7 +269,7 @@ function RequestCard({ item, session, run, now }: { item: Item; session?: Sessio
           Dispute
         </button>,
       );
-    if (isBuyer && item.status === 3 && late)
+    if (isBuyer && (item.status === 2 || item.status === 3) && late)
       actions.push(
         <button key="b" className="quiet" onClick={() => call('Budget returned', 'reclaim')}>
           Reclaim budget
