@@ -26,6 +26,12 @@ export default defineConfig({
       type: 'edr-simulated',
       chainType: 'l1',
     },
+    // Mines while idle, so deadlines pass in the web app without new transactions.
+    localNode: {
+      type: 'edr-simulated',
+      chainType: 'l1',
+      mining: { auto: true, interval: 5000 },
+    },
     localhost: {
       type: 'http',
       chainType: 'l1',

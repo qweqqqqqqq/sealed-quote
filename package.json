@@ -25,7 +25,7 @@
   ],
   "scripts": {
     "build:ts": "tsc --project tsconfig.json --noEmit",
-    "chain": "hardhat node --network hardhatMainnet",
+    "chain": "hardhat node --network localNode",
     "clean": "rimraf ./artifacts ./cache ./coverage ./dist ./ignition/deployments ./*.tsbuildinfo",
     "compile": "hardhat build",
     "deploy:localhost": "hardhat ignition deploy --network localhost ignition/modules/Local.ts",
