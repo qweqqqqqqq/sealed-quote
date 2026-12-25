@@ -46,6 +46,11 @@ async function loadRequests() {
   return { items, now: Number(block.timestamp) };
 }
 type Item = Awaited<ReturnType<typeof loadRequests>>['items'][number];
+const amountInput = {
+  inputMode: 'decimal',
+  pattern: '[0-9]{1,12}([.][0-9]{1,6})?',
+  title: 'A plain number with up to 6 decimals, such as 1250.50',
+} as const;
 type Run = (label: string, action: () => Promise<unknown>) => Promise<void>;
 
 function Secret({
@@ -132,7 +137,7 @@ function CreateForm({ session, run, now }: { session: Session; run: Run; now: nu
       </label>
       <label>
         Maximum budget, in cUSDC (encrypted)
-        <input name="budget" type="number" min="0.000001" step="0.000001" required />
+        <input name="budget" {...amountInput} required />
       </label>
       <label>
         Quotes close at
@@ -221,9 +226,7 @@ function RequestCard({ item, session, run, now }: { item: Item; session?: Sessio
         <form key="q" className="inline" onSubmit={submitQuote}>
           <input
             aria-label="Your price in cUSDC"
-            type="number"
-            min="0.000001"
-            step="0.000001"
+            {...amountInput}
             required
             value={price}
             onChange={(e) => setPrice(e.target.value)}
