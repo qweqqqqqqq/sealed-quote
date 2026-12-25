@@ -484,7 +484,7 @@ export function App() {
                     Get 1,000 test cUSDC
                   </button>
                 </div>
-                {data && <CreateForm session={session} run={run} now={data.now} />}
+                {data && <CreateForm key={session.address} session={session} run={run} now={data.now} />}
               </>
             ) : (
               <div className="card">
@@ -504,7 +504,13 @@ export function App() {
               <p>No requests yet. Publish the first one.</p>
             ) : (
               data.items.map((item) => (
-                <RequestCard key={String(item.id)} item={item} session={session} run={run} now={data.now} />
+                <RequestCard
+                  key={item.id + '-' + session?.address}
+                  item={item}
+                  session={session}
+                  run={run}
+                  now={data.now}
+                />
               ))
             )}
           </section>
